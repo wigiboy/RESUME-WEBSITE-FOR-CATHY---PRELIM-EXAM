@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience — Cathy M. Dela Cruz</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    .page-hero {
+      min-height: 55vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 9rem 3rem 4rem;
+      border-bottom: 1px solid var(--gray-200);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero-num {
+      position: absolute;
+      top: 4rem;
+      right: 3rem;
+      font-family: var(--serif);
+      font-size: clamp(8rem, 18vw, 16rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gray-100);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .page-hero-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gray-300);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease-out) 0.4s forwards;
+    }
+
+    .page-hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 0.95;
+      overflow: hidden;
+    }
+
+    .page-hero-title .line-wrap { overflow: hidden; display: block; }
+    .page-hero-title .line-inner {
+      display: block;
+      opacity: 0;
+      transform: translateY(100%);
+      animation: lineReveal 0.9s var(--ease-out) forwards;
+    }
+    .page-hero-title .line-inner:nth-child(1) { animation-delay: 0.5s; }
+    .page-hero-title .line-inner.italic { font-style: italic; animation-delay: 0.7s; }
+
+    @keyframes lineReveal { to { opacity: 1; transform: translateY(0); } }
+
+    /* ---- EXP MAIN ---- */
+    .exp-main {
+      padding: 7rem 3rem;
+    }
+
+    .exp-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Big featured role */
+    .role-featured {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 6rem;
+      padding-bottom: 5rem;
+      border-bottom: 1px solid var(--gray-200);
+      margin-bottom: 5rem;
+    }
+
+    .role-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--gray-200);
+      color: var(--gray-300);
+      margin-bottom: 1.5rem;
+    }
+
+    .role-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+    }
+
+    .role-title em { font-style: italic; }
+
+    .role-company {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray-300);
+      margin-bottom: 0.4rem;
+    }
+
+    .role-period {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gray-300);
+    }
+
+    .role-body p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--gray-300);
+      margin-bottom: 1.5rem;
+    }
+
+    .role-body p strong { color: var(--ink); font-weight: 600; }
+
+    /* Achievement list */
+    .achievements {
+      margin-top: 2rem;
+    }
+
+    .achievement-title {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-300);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .achievement-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.2rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .achievement-icon {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--gray-200);
+      margin-top: 0.2rem;
+    }
+
+    .achievement-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--gray-300);
+    }
+
+    .achievement-text strong { color: var(--ink); }
+
+    /* ---- METRICS ---- */
+    .metrics-section {
+      padding: 5rem 3rem;
+      background: var(--gray-100);
+      border-top: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      max-width: 1100px;
+      margin: 2rem auto 0;
+    }
+
+    .metric-item {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--gray-200);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .metric-item:last-child { border-right: none; }
+    .metric-item:hover { background: var(--white); }
+
+    .metric-num {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .metric-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray-300);
+      line-height: 1.5;
+    }
+
+    /* ---- WHAT I BRING ---- */
+    .bring-section {
+      padding: 7rem 3rem;
+    }
+
+    .bring-list {
+      max-width: 1100px;
+      margin: 3rem auto 0;
+    }
+
+    .bring-row {
+      display: grid;
+      grid-template-columns: 3rem 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--gray-200);
+      transition: background 0.3s;
+    }
+
+    .bring-row:hover { padding-left: 1rem; padding-right: 1rem; background: var(--gray-100); }
+
+    .bring-index {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gray-200);
+    }
+
+    .bring-heading {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 300;
+    }
+
+    .bring-desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--gray-300);
+    }
+
+    /* ---- CTA STRIP ---- */
+    .cta-strip {
+      padding: 5rem 3rem;
+      background: var(--ink);
+      text-align: center;
+    }
+
+    .cta-strip h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .cta-strip h2 em { font-style: italic; }
+
+    .cta-strip p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .page-hero { padding: 8rem 1.5rem 3rem; }
+      .role-featured { grid-template-columns: 1fr; gap: 3rem; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric-item { border-bottom: 1px solid var(--gray-200); }
+      .bring-row { grid-template-columns: 2rem 1fr; }
+      .bring-desc { grid-column: 2; }
+      .exp-main, .bring-section { padding: 4rem 1.5rem; }
+      .metrics-section, .cta-strip { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cursor"></div>
+  <div id="page-overlay"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Cathy M. Dela Cruz</a>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-num" aria-hidden="true">04</div>
+    <div class="container">
+      <p class="page-hero-label">Portfolio & Experience</p>
+      <h1 class="page-hero-title">
+        <span class="line-wrap"><span class="line-inner">Four years of</span></span>
+        <span class="line-wrap"><span class="line-inner italic">real-world work.</span></span>
+      </h1>
+    </div>
+  </section>
+
+  <!-- EXP MAIN -->
+  <section class="exp-main">
+    <div class="exp-layout">
+
+      <!-- Featured Role -->
+      <div class="role-featured">
+        <div class="role-header">
+          <span class="role-tag reveal">Current Experience</span>
+          <h2 class="role-title reveal d1">
+            Customer Service<br><em>Representative</em>
+          </h2>
+          <p class="role-company reveal d2">BPO / Corporate Services — BGC, Taguig</p>
+          <p class="role-period reveal d3">2020 – 2024 · 4 Years</p>
+        </div>
+
+        <div class="role-body">
+          <p class="reveal">
+            As a Customer Service Representative at a major company in Bonifacio Global City, I was the <strong>first point of contact</strong> for clients — handling inquiries, managing complaints, and ensuring client satisfaction across every interaction.
+          </p>
+          <p class="reveal d1">
+            Over four years, I handled <strong>high call volumes</strong>, maintained detailed records of all client touchpoints, and consistently coordinated with internal teams to resolve escalations promptly and professionally.
+          </p>
+
+          <div class="achievements reveal d2">
+            <p class="achievement-title">Key Responsibilities & Achievements</p>
+
+            <div class="achievement-item">
+              <span class="achievement-icon">✦</span>
+              <p class="achievement-text"><strong>Managed 40–60 client interactions daily</strong>, responding to queries via phone, email, and chat — developing strong written and verbal communication.</p>
+            </div>
+
+            <div class="achievement-item">
+              <span class="achievement-icon">✦</span>
+              <p class="achievement-text"><strong>Maintained detailed CRM records</strong> for every client interaction, ensuring accurate data entry and traceable follow-through.</p>
+            </div>
+
+            <div class="achievement-item">
+              <span class="achievement-icon">✦</span>
+              <p class="achievement-text"><strong>Coordinated with 5+ departments</strong> to resolve complex client escalations, developing cross-functional collaboration and scheduling skills.</p>
+            </div>
+
+            <div class="achievement-item">
+              <span class="achievement-icon">✦</span>
+              <p class="achievement-text"><strong>Consistently met and exceeded KPIs</strong> including average handling time, first-call resolution, and customer satisfaction scores.</p>
+            </div>
+
+            <div class="achievement-item">
+              <span class="achievement-icon">✦</span>
+              <p class="achievement-text"><strong>Drafted and sent professional correspondence</strong> on behalf of the team — composing emails, notices, and follow-up communications that were clear and action-oriented.</p>
+            </div>
+
+            <div class="achievement-item">
+              <span class="achievement-icon">✦</span>
+              <p class="achievement-text"><strong>Trained new team members</strong> on company protocols, CRM usage, and client communication standards — demonstrating leadership and documentation skills.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section class="metrics-section">
+    <div class="container">
+      <p class="section-label reveal">By the Numbers</p>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-item reveal">
+        <span class="metric-num"><span data-count="4"></span> yrs</span>
+        <p class="metric-label">Total Work Experience</p>
+      </div>
+      <div class="metric-item reveal d1">
+        <span class="metric-num"><span data-count="50"></span>+</span>
+        <p class="metric-label">Client Interactions Per Day</p>
+      </div>
+      <div class="metric-item reveal d2">
+        <span class="metric-num"><span data-count="5"></span>+</span>
+        <p class="metric-label">Departments Coordinated With</p>
+      </div>
+      <div class="metric-item reveal d3">
+        <span class="metric-num"><span data-count="100"></span>%</span>
+        <p class="metric-label">Commitment to Quality</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I BRING -->
+  <section class="bring-section">
+    <div class="container">
+      <p class="section-label reveal">Why Hire Me</p>
+      <h2 style="font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;" class="reveal d1">
+        What she brings to your team.
+      </h2>
+
+      <div class="bring-list">
+
+        <div class="bring-row reveal">
+          <span class="bring-index">01</span>
+          <h3 class="bring-heading">Proven Client Management</h3>
+          <p class="bring-desc">My 4 years of frontline client work means I already know how to communicate professionally, handle difficult conversations, and keep clients satisfied — exactly what remote admin work demands.</p>
+        </div>
+
+        <div class="bring-row reveal d1">
+          <span class="bring-index">02</span>
+          <h3 class="bring-heading">Systems & Process Thinking</h3>
+          <p class="bring-desc">Working within strict company protocols taught me to follow systems, document accurately, and stay organized — skills that translate directly into managing a remote boss's workflow.</p>
+        </div>
+
+        <div class="bring-row reveal d2">
+          <span class="bring-index">03</span>
+          <h3 class="bring-heading">Reliability Under Pressure</h3>
+          <p class="bring-desc">Showing up for a high-volume, high-stakes role for 4 years — through commutes, personal challenges, and demanding days — proves my dedication and consistency are not just claims.</p>
+        </div>
+
+        <div class="bring-row reveal d3">
+          <span class="bring-index">04</span>
+          <h3 class="bring-heading">Fast Learner, Self-Sufficient</h3>
+          <p class="bring-desc">Choosing to pivot to remote work took initiative and self-direction. I am motivated, coachable, and eager to upskill quickly in any tool or workflow my role requires.</p>
+        </div>
+
+        <div class="bring-row reveal d4">
+          <span class="bring-index">05</span>
+          <h3 class="bring-heading">Personal Investment in the Role</h3>
+          <p class="bring-desc">I'm not looking for just any job — I'm building a life that works for my family. That personal investment means I will show up with intention, care, and the drive to perform at my best every day.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <section class="cta-strip">
+    <h2 class="reveal">Ready to <em>work together?</em></h2>
+    <p class="reveal d1">I am open, available, and excited to bring my skills to your team.</p>
+    <a href="contact.html" class="btn reveal d2"><span>Get in Touch</span></a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 Cathy M. Dela Cruz</p>
+    <p class="footer-italic">Available for Remote Work</p>
+    <p>Cavite, Philippines</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

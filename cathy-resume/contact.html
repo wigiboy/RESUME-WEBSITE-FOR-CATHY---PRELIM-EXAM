@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Cathy M. Dela Cruz</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-hero {
+      min-height: 50vh; display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 9rem 3rem 4rem;
+      border-bottom: 1px solid var(--gray-200);
+      position: relative; overflow: hidden; background: var(--ink);
+    }
+    .page-hero-num {
+      position: absolute; top: 4rem; right: 3rem;
+      font-family: var(--serif); font-size: clamp(8rem, 18vw, 16rem);
+      font-weight: 300; font-style: italic; color: rgba(255,255,255,0.04);
+      pointer-events: none; user-select: none; line-height: 1;
+    }
+    .page-hero-label {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.25em;
+      text-transform: uppercase; color: rgba(255,255,255,0.4);
+      margin-bottom: 1.5rem; opacity: 0;
+      animation: fadeUp 0.8s var(--ease-out) 0.4s forwards;
+    }
+    .page-hero-title {
+      font-family: var(--serif); font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 300; line-height: 0.95; color: var(--white); overflow: hidden;
+    }
+    .page-hero-title .line-wrap { overflow: hidden; display: block; }
+    .page-hero-title .line-inner {
+      display: block; opacity: 0; transform: translateY(100%);
+      animation: lineReveal 0.9s var(--ease-out) forwards;
+    }
+    .page-hero-title .line-inner:nth-child(1) { animation-delay: 0.5s; }
+    .page-hero-title .line-inner.italic { font-style: italic; animation-delay: 0.7s; }
+    @keyframes lineReveal { to { opacity: 1; transform: translateY(0); } }
+
+    .availability-banner {
+      padding: 3rem; background: var(--gray-100);
+      border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200);
+    }
+    .availability-inner {
+      max-width: 1100px; margin: 0 auto; display: flex;
+      align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+    }
+    .avail-status { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.5rem; }
+    .avail-dot {
+      width: 8px; height: 8px; background: #22c55e; border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+      50%       { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+    }
+    .avail-text {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: #22c55e;
+    }
+    .avail-desc {
+      font-family: var(--serif); font-size: 1.2rem;
+      font-weight: 300; color: var(--ink);
+    }
+    .avail-desc em { font-style: italic; }
+
+    .contact-section { padding: 7rem 3rem; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.8fr;
+      gap: 8rem; max-width: 1100px; margin: 0 auto;
+    }
+    .contact-info h2 {
+      font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 300; line-height: 1.2; margin-bottom: 1.5rem;
+    }
+    .contact-info h2 em { font-style: italic; }
+    .contact-info .body-text {
+      font-size: 0.95rem; line-height: 1.8; color: var(--gray-300); margin-bottom: 3rem;
+    }
+    .contact-details { margin-top: 2rem; }
+    .contact-detail-item {
+      padding: 1.5rem 0; border-bottom: 1px solid var(--gray-200);
+      display: flex; align-items: flex-start; gap: 1.5rem;
+    }
+    .detail-icon {
+      font-family: var(--serif); font-style: italic; font-size: 1.2rem;
+      color: var(--gray-200); flex-shrink: 0; width: 1.5rem;
+    }
+    .detail-label {
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gray-300); margin-bottom: 0.3rem;
+    }
+    .detail-value {
+      font-family: var(--serif); font-size: 1rem; font-weight: 300; color: var(--ink);
+    }
+    .detail-value a { color: var(--ink); text-decoration: none; }
+    .detail-value a:hover { text-decoration: underline; }
+
+    .form-group { margin-bottom: 2rem; position: relative; }
+    .form-label {
+      display: block; font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gray-300); margin-bottom: 0.6rem; transition: color 0.3s;
+    }
+    .form-group:focus-within .form-label { color: var(--ink); }
+    .form-input, .form-textarea {
+      width: 100%; background: transparent; border: none;
+      border-bottom: 1.5px solid var(--gray-200); padding: 0.8rem 0;
+      font-family: var(--sans); font-size: 1rem; color: var(--ink);
+      outline: none; transition: border-color 0.3s; -webkitappearance: none;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--ink); }
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: var(--gray-300); font-family: var(--serif);
+      font-style: italic; font-size: 0.95rem;
+    }
+    .form-textarea { resize: none; height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .form-submit { display: flex; align-items: center; gap: 2rem; margin-top: 3rem; }
+    .submit-note {
+      font-size: 0.75rem; color: var(--gray-300);
+      font-family: var(--serif); font-style: italic;
+    }
+    .form-success {
+      display: none; padding: 2rem; border: 1px solid var(--gray-200);
+      text-align: center; background: var(--gray-100);
+    }
+    .form-success.show { display: block; }
+    .form-success p {
+      font-family: var(--serif); font-style: italic;
+      font-size: 1.2rem; color: var(--ink);
+    }
+
+    .big-cta {
+      padding: 8rem 3rem; text-align: center; position: relative; overflow: hidden;
+    }
+    .big-cta-bg {
+      position: absolute; inset: 0; display: flex; align-items: center;
+      justify-content: center; pointer-events: none; overflow: hidden;
+    }
+    .big-cta-bg-text {
+      font-family: var(--serif); font-style: italic;
+      font-size: clamp(8rem, 20vw, 20rem); font-weight: 300;
+      color: var(--gray-100); white-space: nowrap; user-select: none;
+    }
+    .big-cta-content { position: relative; z-index: 1; }
+    .big-cta h2 {
+      font-family: var(--serif); font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300; color: var(--ink); line-height: 1.1; margin-bottom: 1rem;
+    }
+    .big-cta h2 em { font-style: italic; }
+    .big-cta p { color: var(--gray-300); font-size: 1rem; margin-bottom: 2.5rem; }
+
+    @media (max-width: 768px) {
+      .page-hero { padding: 8rem 1.5rem 3rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 4rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-section { padding: 4rem 1.5rem; }
+      .availability-banner { padding: 2rem 1.5rem; }
+      .big-cta { padding: 5rem 1.5rem; }
+      .form-submit { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cursor"></div>
+  <div id="page-overlay"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Cathy M. Dela Cruz</a>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-num" aria-hidden="true">05</div>
+    <div class="container">
+      <p class="page-hero-label">Get In Touch</p>
+      <h1 class="page-hero-title">
+        <span class="line-wrap"><span class="line-inner">Let's work</span></span>
+        <span class="line-wrap"><span class="line-inner italic">together.</span></span>
+      </h1>
+    </div>
+  </section>
+
+  <div class="availability-banner">
+    <div class="availability-inner">
+      <div>
+        <div class="avail-status reveal">
+          <div class="avail-dot"></div>
+          <span class="avail-text">Currently Available</span>
+        </div>
+        <p class="avail-desc reveal d1">Open to <em>full-time &amp; part-time</em> remote VA roles</p>
+      </div>
+      <a href="mailto:cathydelacruz@email.com" class="btn reveal d2"><span>Send Direct Email</span></a>
+    </div>
+  </div>
+
+  <section class="contact-section">
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <h2 class="reveal">Start a<br><em>conversation.</em></h2>
+        <p class="body-text reveal d1">
+          Whether you're building a remote team, scaling your startup, or simply need dependable administrative support — I'm ready to step in and make your life easier.
+        </p>
+
+        <div class="contact-details">
+          <div class="contact-detail-item reveal">
+            <span class="detail-icon">✦</span>
+            <div>
+              <p class="detail-label">Email</p>
+              <p class="detail-value"><a href="mailto:cathydelacruz@email.com">cathydelacruz@email.com</a></p>
+            </div>
+          </div>
+          <div class="contact-detail-item reveal d1">
+            <span class="detail-icon">✦</span>
+            <div>
+              <p class="detail-label">Location</p>
+              <p class="detail-value">Cavite, Philippines</p>
+            </div>
+          </div>
+          <div class="contact-detail-item reveal d2">
+            <span class="detail-icon">✦</span>
+            <div>
+              <p class="detail-label">Timezone</p>
+              <p class="detail-value">PHT (UTC +8) · Flexible</p>
+            </div>
+          </div>
+          <div class="contact-detail-item reveal d3">
+            <span class="detail-icon">✦</span>
+            <div>
+              <p class="detail-label">LinkedIn</p>
+              <p class="detail-value"><a href="#">linkedin.com/in/cathymdelacruz</a></p>
+            </div>
+          </div>
+          <div class="contact-detail-item reveal d4">
+            <span class="detail-icon">✦</span>
+            <div>
+              <p class="detail-label">Availability</p>
+              <p class="detail-value">Full-time / Part-time / Project-based</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group reveal">
+              <label class="form-label" for="fname">First Name</label>
+              <input class="form-input" type="text" id="fname" name="fname" placeholder="Your first name" required />
+            </div>
+            <div class="form-group reveal d1">
+              <label class="form-label" for="lname">Last Name</label>
+              <input class="form-input" type="text" id="lname" name="lname" placeholder="Your last name" required />
+            </div>
+          </div>
+          <div class="form-group reveal d2">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group reveal d3">
+            <label class="form-label" for="company">Company / Organization</label>
+            <input class="form-input" type="text" id="company" name="company" placeholder="Where are you from?" />
+          </div>
+          <div class="form-group reveal d4">
+            <label class="form-label" for="role">Role You're Hiring For</label>
+            <input class="form-input" type="text" id="role" name="role" placeholder="e.g. Virtual Administrative Assistant" />
+          </div>
+          <div class="form-group reveal d5">
+            <label class="form-label" for="message">Your Message</label>
+            <textarea class="form-textarea" id="message" name="message" placeholder="Tell me about the role, your team, what you need..." required></textarea>
+          </div>
+          <div class="form-submit reveal">
+            <button type="submit" class="btn"><span>Send Message</span></button>
+            <p class="submit-note">I respond within 24 hours.</p>
+          </div>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <p>Thank you for reaching out — I'll be in touch within 24 hours.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="big-cta">
+    <div class="big-cta-bg"><span class="big-cta-bg-text">Hello.</span></div>
+    <div class="big-cta-content">
+      <h2 class="reveal">Your next <em>great VA</em><br>is one email away.</h2>
+      <p class="reveal d1">Don't let distance stop a great working relationship.</p>
+      <a href="mailto:cathydelacruz@email.com" class="btn reveal d2"><span>Email Me</span></a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2024 Cathy M. Dela Cruz</p>
+    <p class="footer-italic">Available for Remote Work</p>
+    <p>Cavite, Philippines</p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+    });
+  </script>
+</body>
+</html>

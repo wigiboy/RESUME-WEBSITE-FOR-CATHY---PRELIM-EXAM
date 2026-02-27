@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills — Cathy M. Dela Cruz</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    .page-hero {
+      min-height: 55vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 9rem 3rem 4rem;
+      border-bottom: 1px solid var(--gray-200);
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    .page-hero-num {
+      position: absolute;
+      top: 4rem;
+      right: 3rem;
+      font-family: var(--serif);
+      font-size: clamp(8rem, 18vw, 16rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,0.05);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .page-hero-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease-out) 0.4s forwards;
+    }
+
+    .page-hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 0.95;
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .page-hero-title .line-wrap { overflow: hidden; display: block; }
+    .page-hero-title .line-inner {
+      display: block;
+      opacity: 0;
+      transform: translateY(100%);
+      animation: lineReveal 0.9s var(--ease-out) forwards;
+    }
+    .page-hero-title .line-inner:nth-child(1) { animation-delay: 0.5s; }
+    .page-hero-title .line-inner.italic { font-style: italic; animation-delay: 0.7s; }
+
+    @keyframes lineReveal { to { opacity: 1; transform: translateY(0); } }
+
+    /* ---- INTRO BAR ---- */
+    .intro-bar {
+      padding: 3rem;
+      background: var(--gray-100);
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .intro-bar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .intro-bar p {
+      font-family: var(--serif);
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      font-weight: 300;
+      color: var(--gray-300);
+      line-height: 1.6;
+    }
+
+    .intro-bar em { color: var(--ink); font-style: italic; }
+
+    /* ---- SKILLS MAIN ---- */
+    .skills-main {
+      padding: 7rem 3rem;
+    }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Progress bars */
+    .skill-group { margin-bottom: 1rem; }
+
+    .skill-group-title {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gray-300);
+      margin-bottom: 2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .skill-item {
+      margin-bottom: 1.8rem;
+    }
+
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.6rem;
+    }
+
+    .skill-name {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+
+    .skill-name em { font-style: italic; color: var(--gray-300); font-size: 0.85rem; }
+
+    .skill-pct {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gray-300);
+    }
+
+    .skill-bar-track {
+      height: 2px;
+      background: var(--gray-200);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background: var(--ink);
+      width: 0;
+      transition: width 1.2s var(--ease-out);
+    }
+
+    .skill-bar-fill.animated { width: var(--target-width); }
+
+    /* Tags / Pills section */
+    .tools-section {
+      padding: 5rem 3rem;
+      border-top: 1px solid var(--gray-200);
+      background: var(--gray-100);
+    }
+
+    .tools-header {
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+    }
+
+    .tags-cloud {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.2rem;
+      border: 1.5px solid var(--gray-200);
+      background: var(--white);
+      color: var(--ink);
+      transition: all 0.3s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tag::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--ink);
+      transform: translateY(100%);
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .tag:hover::before { transform: translateY(0); }
+    .tag:hover { color: var(--white); border-color: var(--ink); }
+
+    .tag span { position: relative; z-index: 1; }
+
+    /* Transferable skills */
+    .transfer-section {
+      padding: 7rem 3rem;
+    }
+
+    .transfer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      background: var(--gray-200);
+      border: 1px solid var(--gray-200);
+    }
+
+    .transfer-card {
+      background: var(--white);
+      padding: 2.5rem 2rem;
+      position: relative;
+    }
+
+    .transfer-arrow {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--gray-200);
+      margin-bottom: 1rem;
+      display: block;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .transfer-card:hover .transfer-arrow {
+      color: var(--ink);
+      transform: rotate(-15deg);
+    }
+
+    .transfer-from {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray-300);
+      margin-bottom: 0.4rem;
+    }
+
+    .transfer-csr {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gray-300);
+      margin-bottom: 1.2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .transfer-to {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray-300);
+      margin-bottom: 0.4rem;
+    }
+
+    .transfer-va {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 300;
+    }
+
+    @media (max-width: 768px) {
+      .page-hero { padding: 8rem 1.5rem 3rem; }
+      .skills-layout { grid-template-columns: 1fr; gap: 4rem; }
+      .transfer-grid { grid-template-columns: 1fr; }
+      .intro-bar-inner { flex-direction: column; gap: 1rem; }
+      .skills-main, .transfer-section { padding: 4rem 1.5rem; }
+      .tools-section { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cursor"></div>
+  <div id="page-overlay"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Cathy M. Dela Cruz</a>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO (dark) -->
+  <section class="page-hero">
+    <div class="page-hero-num" aria-hidden="true">03</div>
+    <div class="container">
+      <p class="page-hero-label">Skills &amp; Competencies</p>
+      <h1 class="page-hero-title">
+        <span class="line-wrap"><span class="line-inner">Skills that</span></span>
+        <span class="line-wrap"><span class="line-inner italic">cross over.</span></span>
+      </h1>
+    </div>
+  </section>
+
+  <!-- INTRO BAR -->
+  <div class="intro-bar">
+    <div class="intro-bar-inner">
+      <p>I may be <em>new to the VA title</em>, but I am not new to the work. My customer service career handed me the same core toolkit every great virtual assistant needs — only with higher stakes — and higher pressure.</p>
+    </div>
+  </div>
+
+  <!-- SKILLS MAIN -->
+  <section class="skills-main">
+    <div class="skills-layout">
+
+      <!-- VA Skills -->
+      <div>
+        <p class="section-label reveal">Core VA Skills</p>
+        <div class="skill-group">
+
+          <div class="skill-item reveal">
+            <div class="skill-meta">
+              <span class="skill-name">Email & Inbox Management</span>
+              <span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width:90%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item reveal d1">
+            <div class="skill-meta">
+              <span class="skill-name">Calendar & Schedule Management</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width:85%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item reveal d2">
+            <div class="skill-meta">
+              <span class="skill-name">Written Communication</span>
+              <span class="skill-pct">95%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width:95%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item reveal d3">
+            <div class="skill-meta">
+              <span class="skill-name">Data Entry & Records Management</span>
+              <span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width:88%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item reveal d4">
+            <div class="skill-meta">
+              <span class="skill-name">Customer Relationship Management</span>
+              <span class="skill-pct">92%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width:92%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item reveal d5">
+            <div class="skill-meta">
+              <span class="skill-name">Task & Project Coordination</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width:80%"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Professional Skills -->
+      <div>
+        <p class="section-label reveal">Professional Strengths</p>
+        <div class="skill-group">
+
+          <div class="skill-item reveal">
+            <div class="skill-meta">
+              <span class="skill-name">Problem Solving & Critical Thinking</span>
+              <span class="skill-pct">93%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width:93%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item reveal d1">
+            <div class="skill-meta">
+              <span class="skill-name">Multi-tasking Under Pressure</span>
+              <span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width:90%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item reveal d2">
+            <div class="skill-meta">
+              <span class="skill-name">Attention to Detail</span>
+              <span class="skill-pct">91%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width:91%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item reveal d3">
+            <div class="skill-meta">
+              <span class="skill-name">Conflict Resolution</span>
+              <span class="skill-pct">87%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width:87%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item reveal d4">
+            <div class="skill-meta">
+              <span class="skill-name">Remote Collaboration & Communication</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width:85%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item reveal d5">
+            <div class="skill-meta">
+              <span class="skill-name">Time Management</span>
+              <span class="skill-pct">89%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target-width:89%"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="tools-section">
+    <div class="tools-header">
+      <p class="section-label reveal">Tools & Platforms</p>
+      <h2 style="font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;" class="reveal d1">
+        Familiar with the <em style="font-style:italic">essential remote stack.</em>
+      </h2>
+    </div>
+    <div class="tags-cloud">
+      <div class="tag reveal"><span>Google Workspace</span></div>
+      <div class="tag reveal d1"><span>Microsoft Office</span></div>
+      <div class="tag reveal d2"><span>Slack</span></div>
+      <div class="tag reveal d3"><span>Zoom</span></div>
+      <div class="tag reveal"><span>Trello</span></div>
+      <div class="tag reveal d1"><span>Asana</span></div>
+      <div class="tag reveal d2"><span>Notion</span></div>
+      <div class="tag reveal d3"><span>HubSpot CRM</span></div>
+      <div class="tag reveal"><span>Gmail</span></div>
+      <div class="tag reveal d1"><span>Google Calendar</span></div>
+      <div class="tag reveal d2"><span>Google Docs</span></div>
+      <div class="tag reveal d3"><span>Google Sheets</span></div>
+      <div class="tag reveal"><span>Dropbox</span></div>
+      <div class="tag reveal d1"><span>WhatsApp Business</span></div>
+      <div class="tag reveal d2"><span>Microsoft Teams</span></div>
+      <div class="tag reveal d3"><span>Loom</span></div>
+    </div>
+  </section>
+
+  <!-- TRANSFERABLE SKILLS -->
+  <section class="transfer-section">
+    <div class="container">
+      <p class="section-label reveal">Transferable Skills</p>
+      <h2 style="font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;margin-bottom:0.5rem;" class="reveal d1">
+        From Customer Service → Virtual Assistant
+      </h2>
+      <p style="color:var(--gray-300);font-size:0.9rem;margin-bottom:0;" class="reveal d2">The skills were always there. The title just changed.</p>
+
+      <div class="transfer-grid">
+
+        <div class="transfer-card reveal">
+          <span class="transfer-arrow">↗</span>
+          <p class="transfer-from">CSR Skill</p>
+          <p class="transfer-csr">Handling 50+ client calls daily</p>
+          <p class="transfer-to">VA Application</p>
+          <p class="transfer-va">Email & inbox management, client communication, responsiveness</p>
+        </div>
+
+        <div class="transfer-card reveal d1">
+          <span class="transfer-arrow">↗</span>
+          <p class="transfer-from">CSR Skill</p>
+          <p class="transfer-csr">Logging and tracking client issues</p>
+          <p class="transfer-to">VA Application</p>
+          <p class="transfer-va">Data entry, records keeping, CRM management</p>
+        </div>
+
+        <div class="transfer-card reveal d2">
+          <span class="transfer-arrow">↗</span>
+          <p class="transfer-from">CSR Skill</p>
+          <p class="transfer-csr">Managing follow-ups and escalations</p>
+          <p class="transfer-to">VA Application</p>
+          <p class="transfer-va">Task tracking, deadline management, follow-through</p>
+        </div>
+
+        <div class="transfer-card reveal d3">
+          <span class="transfer-arrow">↗</span>
+          <p class="transfer-from">CSR Skill</p>
+          <p class="transfer-csr">Coordinating with different departments</p>
+          <p class="transfer-to">VA Application</p>
+          <p class="transfer-va">Cross-functional coordination, remote team collaboration</p>
+        </div>
+
+        <div class="transfer-card reveal d4">
+          <span class="transfer-arrow">↗</span>
+          <p class="transfer-from">CSR Skill</p>
+          <p class="transfer-csr">Adapting tone to client type</p>
+          <p class="transfer-to">VA Application</p>
+          <p class="transfer-va">Professional written communication, tone awareness</p>
+        </div>
+
+        <div class="transfer-card reveal d5">
+          <span class="transfer-arrow">↗</span>
+          <p class="transfer-from">CSR Skill</p>
+          <p class="transfer-csr">Staying composed under peak workloads</p>
+          <p class="transfer-to">VA Application</p>
+          <p class="transfer-va">Stress management, reliability, prioritization</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 Cathy M. Dela Cruz</p>
+    <p class="footer-italic">Available for Remote Work</p>
+    <p>Cavite, Philippines</p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Animate skill bars on scroll
+    const skillBars = document.querySelectorAll('.skill-bar-fill');
+    const barObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('animated'), 200);
+          barObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    skillBars.forEach(b => barObserver.observe(b));
+  </script>
+</body>
+</html>
